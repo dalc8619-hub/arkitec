@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ARKITEC: Soluciones integrales en diseño, construcción civil y mantenimiento de edificaciones de alto riesgo. Seguridad y calidad garantizada.">
+    <title>ARKITEC | Soluciones en Diseño, Construcción y Mantenimiento</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- VARIABLES CSS & RESET (Nueva Paleta basada en el Logo) --- */
+        :root {
+            /* Rojo vibrante extraído de la 'C' del logo */
+            --primary-color: #E74C3C; 
+            /* Negro/Gris oscuro del texto del logo */
+            --dark-color: #222222;
+            /* Gris medio para textos secundarios */
+            --text-body: #555555;
+            /* Fondos claros */
+            --light-bg: #F8F9FA;
+            --white: #FFFFFF;
+            
+            --section-padding: 100px 0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.7;
+            color: var(--text-body);
+            overflow-x: hidden;
+            background-color: var(--white);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            color: var(--dark-color);
+            letter-spacing: -0.5px;
+        }
+
+        a {
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- COMPONENTES UI --- */
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            border-radius: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--white);
+            box-shadow: 0 10px 20px -10px rgba(231, 76, 60, 0.5);
+        }
+
+        .btn-primary:hover {
+            background-color: #c0392b; /* Un rojo un poco más oscuro */
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px -10px rgba(231, 76, 60, 0.7);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            position: relative;
+            padding-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary-color);
+        }
+
+        .accent-text {
+            color: var(--primary-color);
+        }
+
+        /* --- ANIMACIONES --- */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- HEADER & NAV --- */
+        #main-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: transparent;
+            transition: background 0.4s ease, padding 0.4s ease, box-shadow 0.4s ease;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        #main-header.scrolled {
+            background: var(--white);
+            padding: 10px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border-bottom: none;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Estilo para el logo de imagen */
+        .nav-logo-img {
+            max-height: 50px; /* Ajustar según el tamaño real del logo */
+            width: auto;
+        }
+
+        .nav-menu {
+            display: flex;
+        }
+
+        .nav-menu li {
+            margin-left: 35px;
+        }
+
+        .nav-menu a {
+            color: var(--white);
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        /* Cambio de color de enlaces al hacer scroll */
+        #main-header.scrolled .nav-menu a {
+            color: var(--dark-color);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        /* Hamburger Menu (Mobile Only) */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+        
+        .bar {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px auto;
+            transition: all 0.3s ease-in-out;
+            background-color: var(--white);
+        }
+
+        #main-header.scrolled .bar {
+            background-color: var(--dark-color);
+        }
+
+
+        /* --- HERO SECTION (Intro Impactante) --- */
+        #hero {
+            height: 100vh;
+            /* Usando fachada2.jpeg por su impacto vertical dramático */
+            background: linear-gradient(rgba(20, 20, 20, 0.6), rgba(20, 20, 20, 0.8)), url('fachada2.jpeg'); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Efecto Parallax */
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-content {
+            width: 90%;
+            max-width: 900px;
+            margin: 0 auto;
+            color: var(--white);
+            padding-top: 80px; /* Compensar el header fijo */
+        }
+
+        .hero-subtitle {
+            color: var(--primary-color);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 30px;
+            color: var(--white);
+            line-height: 1.1;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            max-width: 600px;
+        }
+
+        /* --- ABOUT US SECTION --- */
+        #nosotros {
+            padding: var(--section-padding);
+            background-color: var(--light-bg);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-img-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-img-wrapper img {
+            border-radius: 8px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+        }
+        
+        /* Elemento decorativo detrás de la imagen */
+        .about-img-wrapper::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            width: 70%;
+            height: 70%;
+            background-color: var(--primary-color);
+            z-index: -1;
+            opacity: 0.15;
+            border-radius: 8px;
+        }
+
+        .about-text h2 {
+            text-align: left;
+            margin-bottom: 30px;
+        }
+        
+        .about-text .section-title::after {
+            left: 0;
+            transform: none;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 50px;
+            border-top: 1px solid #eee;
+            padding-top: 30px;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+            line-height: 1;
+        }
+        .stat-item p {
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        /* --- SERVICES SECTION --- */
+        #servicios {
+            padding: var(--section-padding);
+            background-color: var(--white);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .service-card {
+            background: var(--light-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: all 0.4s ease;
+            position: relative;
+            top: 0;
+        }
+
+        .service-card:hover {
+            top: -10px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .service-img-holder {
+            height: 240px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .service-img-holder::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.2);
+            transition: all 0.4s ease;
+        }
+
+        .service-card:hover .service-img-holder::after {
+            background: rgba(231, 76, 60, 0.2); /* Tinte rojo al pasar el mouse */
+        }
+
+        .service-img-holder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .service-card:hover .service-img-holder img {
+            transform: scale(1.1);
+        }
+
+        .service-info {
+            padding: 30px;
+            position: relative;
+        }
+
+        /* Pequeña línea roja decorativa */
+        .service-info::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 30px;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+
+        .service-info h3 {
+            margin-top: 15px;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        /* --- SAFETY SECTION (Estilo oscuro y serio) --- */
+        #seguridad {
+            padding: var(--section-padding);
+            background: linear-gradient(to right, var(--dark-color), #111);
+            color: var(--white);
+            text-align: center;
+        }
+
+        #seguridad h2 {
+            color: var(--white);
+        }
+        
+        #seguridad .section-title::after {
+             background-color: var(--primary-color);
+        }
+
+        .safety-intro {
+            max-width: 800px;
+            margin: 0 auto 60px;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .safety-features {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .safety-item {
+            flex: 1 1 300px;
+            max-width: 350px;
+            background: rgba(255,255,255,0.03);
+            padding: 40px 30px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .safety-item:hover {
+            background: rgba(255,255,255,0.05);
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .safety-icon {
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            display: inline-block;
+        }
+
+        .safety-item h4 {
+            color: var(--white);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        /* --- PORTFOLIO SECTION --- */
+        #proyectos {
+            padding: var(--section-padding);
+            background-color: var(--light-bg);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            grid-auto-rows: 350px; /* Altura fija para uniformidad */
+            gap: 25px;
+        }
+
+        .project-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .project-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.215, 0.610, 0.355, 1.000);
+        }
+
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Gradiente rojo a negro para el hover */
+            background: linear-gradient(to top, rgba(34, 34, 34, 0.95), rgba(231, 76, 60, 0.8));
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            opacity: 0;
+            transition: all 0.4s ease;
+            color: var(--white);
+        }
+
+        .project-item:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .project-item:hover img {
+            transform: scale(1.15);
+        }
+
+        .project-overlay h4 {
+            color: var(--white);
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+            transform: translateY(20px);
+            transition: transform 0.4s ease;
+        }
+
+        .project-overlay p {
+            transform: translateY(20px);
+            transition: transform 0.4s ease 0.1s;
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .project-item:hover h4,
+        .project-item:hover p {
+            transform: translateY(0);
+        }
+
+        /* --- CONTACT & FOOTER --- */
+        #contacto {
+            padding: 80px 0 30px;
+            background: #1a1a1a;
+            color: #bbbbbb;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-widget h3 {
+            color: var(--white);
+            margin-bottom: 25px;
+            font-size: 1.3rem;
+            text-transform: uppercase;
+        }
+
+        .contact-info li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .contact-icon {
+            color: var(--primary-color);
+            margin-right: 15px;
+            font-size: 1.2rem;
+            margin-top: 3px;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #bbbbbb;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+            transform: translateX(5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.9rem;
+        }
+        
+        /* Resaltar la C en el footer también */
+        .footer-logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 1.8rem;
+            color: var(--white);
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+        .footer-logo-text span {
+            color: var(--primary-color);
+        }
+
+
+        /* --- MEDIA QUERIES (Responsive Design) --- */
+        @media (max-width: 992px) {
+             .hero-content h1 {
+                font-size: 3rem;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .about-img-wrapper {
+                order: -1; /* Imagen arriba en tablets/móviles */
+                max-width: 80%;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            #main-header {
+                background-color: var(--dark-color); /* Header oscuro en móvil siempre */
+                padding: 15px 0;
+            }
+            
+            #main-header .nav-logo-img {
+                 /* Invertir color del logo si fuera SVG, pero como es imagen, aseguramos que se vea bien sobre oscuro.
+                    Si el logo tiene fondo blanco, esto podría verse mal. Asumo que el logo se integrará bien.
+                 */
+            }
+
+            .hamburger {
+                display: block;
+                z-index: 1001;
+            }
+
+            .hamburger.active .bar:nth-child(2) { opacity: 0; }
+            .hamburger.active .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+            .hamburger.active .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 0;
+                flex-direction: column;
+                background-color: var(--dark-color);
+                width: 100%;
+                height: 100vh;
+                text-align: center;
+                transition: 0.3s ease-in-out;
+                padding-top: 100px;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu li {
+                margin: 20px 0;
+            }
+            
+            .hero-content {
+                padding-top: 0;
+                text-align: center;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+             .hero-content p {
+                 margin: 0 auto 30px;
+             }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+                grid-auto-rows: 300px;
+            }
+            
+            .safety-item {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="main-header">
+        <div class="container navbar">
+            <a href="#inicio">
+                <img src="logo.jpeg" alt="ARKITEC Logo" class="nav-logo-img">
+            </a>
+            
+            <ul class="nav-menu">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#seguridad">Seguridad</a></li>
+                <li><a href="#proyectos">Proyectos</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </header>
+
+    <section id="inicio">
+        <div id="hero">
+            <div class="hero-content fade-in-up">
+                <span class="hero-subtitle">Diseño • Construcción • Mantenimiento</span>
+                <h1>Desafiamos la Altura, Cimentamos el Futuro.</h1>
+                <p>Especialistas en ingeniería de alto riesgo y soluciones arquitectónicas complejas. Donde otros ven límites, nosotros vemos proyectos.</p>
+                <a href="#proyectos" class="btn btn-primary">Ver Portafolio</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="nosotros">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text fade-in-up">
+                    <h2 class="section-title">Nuestra Esencia</h2>
+                    <p>ARKITEC nace de la necesidad de fusionar la precisión de la ingeniería civil con la audacia del trabajo en alturas. No somos una constructora tradicional; somos un equipo de élite preparado para los desafíos técnicos más exigentes.</p>
+                    <p>Desde la excavación de cimientos profundos hasta la restauración de fachadas en rascacielos, nuestra metodología se basa en la planificación rigurosa, la innovación técnica y un compromiso inquebrantable con la seguridad.</p>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <h3>+15</h3>
+                            <p>Años de Trayectoria</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>+300</h3>
+                            <p>Proyectos Críticos</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>0%</h3>
+                            <p>Incidentes Graves</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-img-wrapper fade-in-up" style="transition-delay: 0.2s;">
+                    <img src="vigas1.jpeg" alt="Cimentación profunda y estructura de acero ARKITEC">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicios">
+        <div class="container">
+            <h2 class="section-title fade-in-up">Soluciones Especializadas</h2>
+            <div class="services-grid">
+                
+                <div class="service-card fade-in-up">
+                    <div class="service-img-holder">
+                        <img src="fachada3.jpeg" alt="Mantenimiento de fachada en altura">
+                    </div>
+                    <div class="service-info">
+                        <h3>Mantenimiento Vertical de Alto Riesgo</h3>
+                        <p>Acceso por cuerdas y plataformas para limpieza, reparación de grietas, sellado de ventanería y pintura en edificaciones de difícil acceso.</p>
+                    </div>
+                </div>
+
+                <div class="service-card fade-in-up" style="transition-delay: 0.2s;">
+                    <div class="service-img-holder">
+                        <img src="vigas2.jpeg" alt="Construcción de estructuras y cimentaciones">
+                    </div>
+                    <div class="service-info">
+                        <h3>Construcción y Estructuras Complejas</h3>
+                        <p>Ejecución experta de cimentaciones profundas, reforzamiento estructural, obra gris y excavaciones con entibado técnico.</p>
+                    </div>
+                </div>
+
+                 <div class="service-card fade-in-up" style="transition-delay: 0.4s;">
+                    <div class="service-img-holder">
+                        <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Diseño Arquitectónico Moderno">
+                    </div>
+                    <div class="service-info">
+                        <h3>Diseño Arquitectónico y Consultoría</h3>
+                        <p>Desarrollo de proyectos desde el concepto hasta los planos ejecutivos, con enfoque en funcionalidad, estética y viabilidad constructiva.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="seguridad">
+        <div class="container">
+            <h2 class="section-title fade-in-up">Seguridad: Nuestro Valor Innegociable</h2>
+            <p class="safety-intro fade-in-up">En actividades de alto riesgo, no hay margen de error. En ARKITEC, la seguridad no es un requisito, es una cultura operativa integrada en cada movimiento que hacemos.</p>
+            
+            <div class="safety-features">
+                <div class="safety-item fade-in-up">
+                    <span class="safety-icon">🛡️</span>
+                    <h4>Certificación Total</h4>
+                    <p>Personal técnico altamente capacitado y certificado en trabajo seguro en alturas y espacios confinados.</p>
+                </div>
+                <div class="safety-item fade-in-up" style="transition-delay: 0.2s;">
+                    <span class="safety-icon">📋</span>
+                    <h4>Protocolos Rigurosos</h4>
+                    <p>Cumplimiento estricto de la normativa SST vigente y estándares internacionales (tipo OSHA/ANSI).</p>
+                </div>
+                <div class="safety-item fade-in-up" style="transition-delay: 0.4s;">
+                    <span class="safety-icon">⛓️</span>
+                    <h4>Tecnología de Acceso</h4>
+                    <p>Uso de sistemas de anclaje certificados, líneas de vida y equipos de protección personal de última generación.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="proyectos">
+        <div class="container">
+            <h2 class="section-title fade-in-up">Proyectos Recientes</h2>
+            <div class="portfolio-grid fade-in-up">
+                
+                <div class="project-item">
+                    <img src="fachada1.jpeg" alt="Edificio Corporativo">
+                    <div class="project-overlay">
+                        <h4>Torre Financiera Central</h4>
+                        <p>Restauración integral de fachada y tratamiento hidrófugo.</p>
+                    </div>
+                </div>
+                
+                 <div class="project-item">
+                    <img src="vigas3.jpeg" alt="Cimentación en progreso">
+                    <div class="project-overlay">
+                        <h4>Complejo Industrial Delta</h4>
+                        <p>Excavación y armado de parrillas para cimentación.</p>
+                    </div>
+                </div>
+
+                 <div class="project-item">
+                    <img src="fachada4.jpeg" alt="Mantenimiento de edificio">
+                    <div class="project-overlay">
+                        <h4>Residencial Altos del Bosque</h4>
+                        <p>Mantenimiento preventivo y limpieza de vidrios en altura.</p>
+                    </div>
+                </div>
+
+                 <div class="project-item">
+                    <img src="fachada2.jpeg" alt="Trabajo vertical en edificio">
+                    <div class="project-overlay">
+                        <h4>Edificio Vértice</h4>
+                        <p>Instalación de paneles compuestos y sellado de juntas.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacto">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-widget">
+                    <div class="footer-logo-text">ARKI<span>TEC</span></div>
+                    <p>Redefiniendo los estándares en construcción y mantenimiento de alto riesgo. Calidad técnica y seguridad humana por encima de todo.</p>
+                </div>
+
+                <div class="footer-widget">
+                    <h3>Navegación</h3>
+                    <ul class="footer-links">
+                        <li><a href="#nosotros">Nuestra Empresa</a></li>
+                        <li><a href="#servicios">Servicios Especializados</a></li>
+                        <li><a href="#proyectos">Portafolio de Obras</a></li>
+                        <li><a href="#seguridad">Política SST</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-widget">
+                    <h3>Contacto Directo</h3>
+                    <ul class="contact-info">
+                        <li><span class="contact-icon">📍</span> Oficinas Centrales: Calle 100 # 15-23, Ciudad Empresarial</li>
+                        <li><span class="contact-icon">📞</span> Línea de Atención: +57 (601) 555-0199</li>
+                        <li><span class="contact-icon">📱</span> WhatsApp Comercial: +57 300 123 4567</li>
+                        <li><span class="contact-icon">✉️</span> proyectos@arkitec.com.co</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ARKITEC Soluciones. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Control del Header al hacer Scroll
+        const header = document.getElementById('main-header');
+        
+        function updateHeaderState() {
+            if (window.scrollY > 50 || window.innerWidth <= 768) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        }
+
+        window.addEventListener('scroll', updateHeaderState);
+        window.addEventListener('resize', updateHeaderState); // Chequear al redimensionar
+        updateHeaderState(); // Chequear al cargar
+
+        // 2. Menú Hamburguesa para Móviles
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        const navLinks = document.querySelectorAll('.nav-menu li a');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Cerrar menú al hacer click en un enlace
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // 3. Animaciones de Entrada al hacer Scroll (Intersection Observer)
+        const fadeUpElements = document.querySelectorAll('.fade-in-up');
+
+        const appearOptions = {
+            threshold: 0.15, // Activar cuando el 15% del elemento sea visible
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) {
+                    return;
+                } else {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); // Dejar de observar para mejorar rendimiento
+                }
+            });
+        }, appearOptions);
+
+        fadeUpElements.forEach(el => {
+            appearOnScroll.observe(el);
+        });
+    </script>
+</body>
+</html>
